@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adam Kastarynda – Product Designer</title>
+<meta name="description" content="Portfolio i CV Adama Kastaryndy – product design, UI/UX i identyfikacja wizualna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf8f0;
+    --card:#ebe8e1;
+    --lime:#d4e22a;
+    --ink:#111;
+    --muted:#444;
+    --track:#a3a3a3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Outfit',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    font-size:15px;
+  }
+  a{color:inherit}
+  .page{
+    max-width:1100px;
+    margin:0 auto;
+    padding:48px 32px 64px;
+    display:grid;
+    grid-template-columns:minmax(260px,340px) 1fr;
+    gap:40px;
+  }
+  h2{font-size:22px;font-weight:600;margin-bottom:16px}
+  .card{background:var(--card);border-radius:10px;padding:20px}
+  section{margin-bottom:36px}
+
+  /* ---------- LEWA KOLUMNA ---------- */
+  .photo{
+    position:relative;
+    width:200px;height:200px;
+    margin-bottom:20px;
+  }
+  .photo::before,.photo::after{
+    content:"";position:absolute;background:var(--lime);border-radius:22px;
+  }
+  .photo::before{inset:0 40px 40px 0;}
+  .photo::after{inset:40px 0 0 40px;}
+  .photo img{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:center 30%;
+    border-radius:18px;z-index:2;
+    filter:grayscale(1);
+  }
+  .role{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+  .role .arrow{
+    width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;
+    display:grid;place-items:center;font-size:12px;
+  }
+  .role .pill{
+    background:var(--lime);font-weight:600;font-size:12px;
+    padding:4px 36px 4px 18px;border-radius:999px;
+  }
+  .hello{font-size:44px;line-height:1.05;font-weight:700;margin-bottom:36px}
+
+  .timeline{display:flex;flex-direction:column;gap:18px}
+  .timeline .item{padding-left:14px;border-left:2px solid var(--lime)}
+  .badge{
+    display:inline-block;background:var(--lime);font-size:11px;font-weight:500;
+    padding:2px 12px;border-radius:999px;margin-bottom:6px;
+  }
+  .item h3{font-size:16px;font-weight:600;line-height:1.25}
+  .item p{font-size:12.5px;color:var(--muted)}
+
+  .bars{display:flex;flex-direction:column;gap:14px}
+  .bar-row{display:flex;align-items:center;gap:12px}
+  .bar-row .ico{
+    width:26px;height:26px;border-radius:6px;flex:none;
+    display:grid;place-items:center;font-size:11px;font-weight:700;
+    border:1px solid currentColor;
+  }
+  .bar-row .name{width:100px;font-size:13px;flex:none}
+  .bar{flex:1;height:10px;background:var(--track);border-radius:999px;overflow:hidden}
+  .bar span{display:block;height:100%;background:var(--lime);border-radius:999px}
+
+  .ps{color:#31a8ff;background:#001e36}
+  .ai{color:#ff9a00;background:#330000}
+  .xd{color:#ff61f6;background:#470137}
+  .pr{color:#9999ff;background:#00005b}
+  .ae{color:#9999ff;background:#00005b}
+  .xi{border:none!important;font-size:17px;background:transparent}
+
+  /* ---------- PRAWA KOLUMNA ---------- */
+  .top{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:36px}
+  .top h2{font-size:20px;margin-bottom:12px}
+  .portfolio b{font-weight:600}
+  .portfolio small{display:block;font-size:12px}
+  .portfolio a.link{color:#1a56db;font-size:12px;word-break:break-all}
+  .contact ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .contact li{display:flex;gap:12px;align-items:center;font-size:12.5px}
+  .contact .dot{
+    width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--lime);
+    display:grid;place-items:center;font-size:11px;flex:none;
+  }
+
+  .profile p{font-size:13px;color:var(--muted)}
+
+  .job{margin-bottom:16px}
+  .job-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .job h3{font-size:17px;font-weight:600}
+  .job h3 em{font-style:normal;font-weight:400;color:#666}
+  .job .co{font-size:13px;margin-bottom:8px}
+  .job .date{
+    background:var(--lime);font-size:11.5px;padding:3px 14px;border-radius:999px;
+    white-space:nowrap;
+  }
+  .job p.desc{font-size:12.5px;color:var(--muted)}
+
+  .hobbies{display:flex;justify-content:space-around;flex-wrap:wrap;gap:16px;text-align:center;font-size:12.5px}
+  .hobbies .circle{
+    width:50px;height:50px;border-radius:50%;background:var(--lime);
+    display:grid;place-items:center;margin:0 auto 6px;font-size:22px;
+  }
+
+  .refs{display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap}
+  .ref{font-size:11px;padding:0 10px}
+  .ref + .ref{border-left:2px solid var(--ink);padding-left:30px}
+  .ref b{display:block;font-size:14px;font-weight:600}
+  .ref span.t{display:block;font-size:13px;margin-bottom:2px}
+
+  .social{display:flex;flex-direction:column;gap:20px}
+  .social a{display:flex;align-items:center;gap:14px;text-decoration:none;font-size:13px}
+  .social a:hover{text-decoration:underline}
+  .social .si{
+    width:20px;height:20px;border-radius:4px;display:grid;place-items:center;
+    color:#fff;font-size:12px;font-weight:700;
+  }
+  .li{background:#0a66c2}
+  .fb{background:#1877f2;border-radius:50%!important}
+  .ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}
+
+  @media(max-width:860px){
+    .page{grid-template-columns:1fr;padding:28px 18px 48px}
+    .top{grid-template-columns:1fr}
+    .hello{font-size:38px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{padding:16px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= LEWA KOLUMNA ================= -->
+  <aside>
+    <div class="photo">
+      <img src="photo.jpg" alt="Adam Kastarynda" onerror="this.style.display='none'">
+    </div>
+
+    <div class="role">
+      <span class="arrow">›</span>
+      <span class="pill">Product Designer</span>
+    </div>
+    <h1 class="hello">Cześć,<br>jestem<br>Adam</h1>
+
+    <section>
+      <h2>Wykształcenie</h2>
+      <div class="card timeline">
+        <div class="item">
+          <span class="badge">2016 - 2020</span>
+          <h3>Inżynier – Grafika i Multimedia</h3>
+          <p>Politechnika Nadwiślańska / Kraków</p>
+        </div>
+        <div class="item">
+          <span class="badge">2021</span>
+          <h3>Interaction Design – kurs specjalistyczny</h3>
+          <p>Design Academy Online</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Umiejętności</h2>
+      <div class="card bars">
+        <div class="bar-row"><span class="ico ps">Ps</span><span class="name">Photoshop</span><div class="bar"><span style="width:92%"></span></div></div>
+        <div class="bar-row"><span class="ico ai">Ai</span><span class="name">Illustrator</span><div class="bar"><span style="width:80%"></span></div></div>
+        <div class="bar-row"><span class="ico xi">🎨</span><span class="name">Figma</span><div class="bar"><span style="width:88%"></span></div></div>
+        <div class="bar-row"><span class="ico xd">Xd</span><span class="name">Adobe XD</span><div class="bar"><span style="width:85%"></span></div></div>
+        <div class="bar-row"><span class="ico pr">Pr</span><span class="name">Premiere Pro</span><div class="bar"><span style="width:68%"></span></div></div>
+        <div class="bar-row"><span class="ico ae">Ae</span><span class="name">After Effects</span><div class="bar"><span style="width:48%"></span></div></div>
+        <div class="bar-row"><span class="ico xi">🟠</span><span class="name">Blender</span><div class="bar"><span style="width:72%"></span></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Specjalizacje</h2>
+      <div class="card bars">
+        <div class="bar-row"><span class="ico xi">📱</span><span class="name">UI/UX aplikacji</span><div class="bar"><span style="width:92%"></span></div></div>
+        <div class="bar-row"><span class="ico xi">🎮</span><span class="name">UI/UX gier</span><div class="bar"><span style="width:92%"></span></div></div>
+        <div class="bar-row"><span class="ico xi">🖥️</span><span class="name">Projekty WWW</span><div class="bar"><span style="width:82%"></span></div></div>
+        <div class="bar-row"><span class="ico xi">🎞️</span><span class="name">Postprodukcja</span><div class="bar"><span style="width:72%"></span></div></div>
+        <div class="bar-row"><span class="ico xi">✒️</span><span class="name">Grafika wektorowa</span><div class="bar"><span style="width:60%"></span></div></div>
+        <div class="bar-row"><span class="ico xi">📦</span><span class="name">Projekt produktu</span><div class="bar"><span style="width:56%"></span></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Certyfikaty</h2>
+      <div class="card timeline">
+        <div class="item">
+          <span class="badge">2020</span>
+          <h3>Google UX Design Certificate</h3>
+          <p>Coursera / Online</p>
+        </div>
+        <div class="item">
+          <span class="badge">2022</span>
+          <h3>Design Systems w praktyce</h3>
+          <p>UX Polska / Warszawa</p>
+        </div>
+      </div>
+    </section>
+  </aside>
+
+  <!-- ================= PRAWA KOLUMNA ================= -->
+  <main>
+    <div class="top">
+      <div class="portfolio">
+        <h2>Portfolio</h2>
+        <b>Behance.com</b>
+        <small>Adam Kastarynda</small>
+        <a class="link" href="https://www.behance.net/adamkastarynda" target="_blank" rel="noopener">https://www.behance.net/adamkastarynda</a>
+      </div>
+      <div class="contact">
+        <h2>Kontakt</h2>
+        <ul>
+          <li><span class="dot">✆</span><a href="tel:+48512345678">+48 512 345 678</a></li>
+          <li><span class="dot">✉</span><a href="mailto:adam.kastarynda@example.com">adam.kastarynda@example.com</a></li>
+          <li><span class="dot">⌖</span>Kraków, Polska</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="profile">
+      <h2>O mnie</h2>
+      <div class="card">
+        <p>Projektuję cyfrowe produkty, z których ludzie naprawdę chcą korzystać. Przez pięć lat łączyłem badania użytkowników, prototypowanie i czyste wizualnie interfejsy – od aplikacji mobilnych po rozbudowane platformy webowe. Lubię proste rozwiązania, spójne design systemy i współpracę z programistami od pierwszego szkicu aż po wdrożenie.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Doświadczenie zawodowe</h2>
+
+      <article class="card job">
+        <div class="job-head">
+          <h3>Junior UI Designer</h3>
+          <span class="date">Cze 2020 – Lis 2021</span>
+        </div>
+        <p class="co">Pixelforge Studio</p>
+        <p class="desc">Zaczynałem w małym studiu tworzącym gry mobilne i aplikacje rozrywkowe. Projektowałem menu, ikony i animowane elementy interfejsu, a także przygotowywałem materiały promocyjne do sklepów z aplikacjami. Moje ekrany sklepowe zwiększyły współczynnik instalacji o 14%.</p>
+      </article>
+
+      <article class="card job">
+        <div class="job-head">
+          <h3>UX/UI Designer</h3>
+          <span class="date">Gru 2021 – Sie 2023</span>
+        </div>
+        <p class="co">Nordlight Software</p>
+        <p class="desc">W zespole produktowym fintechowego software house'u odpowiadałem za redesign aplikacji do zarządzania budżetem domowym. Prowadziłem wywiady z użytkownikami, testy prototypów w Figmie i warsztaty z klientem. Nowy proces rejestracji skrócił czas zakładania konta z sześciu minut do dwóch.</p>
+      </article>
+
+      <article class="card job">
+        <div class="job-head">
+          <h3>Senior Product Designer <em>(hybrydowo)</em></h3>
+          <span class="date">Wrz 2023 – obecnie</span>
+        </div>
+        <p class="co">Brandwave Agency</p>
+        <p class="desc">Jako lider projektowy w agencji brandingowej buduję design systemy i prowadzę zespół trzech projektantów. Odpowiadam za strategię wizualną klientów z branży e-commerce i edukacji, dbam o dostępność (WCAG) oraz mentoruję młodszych kolegów. Wdrożony przeze mnie system komponentów przyspieszył pracę zespołu o około 30%.</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Hobby i zainteresowania</h2>
+      <div class="card hobbies">
+        <div><div class="circle">🚴</div>Kolarstwo</div>
+        <div><div class="circle">📷</div>Fotografia</div>
+        <div><div class="circle">🎧</div>Muzyka elektroniczna</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Referencje</h2>
+      <div class="card refs">
+        <div class="ref">
+          <b>Marta Lewandowska</b>
+          <span class="t">Head of Design</span>
+          E-mail: marta.lewandowska@example.com<br>
+          Telefon: +48 601 222 333
+        </div>
+        <div class="ref">
+          <b>Piotr Kamiński</b>
+          <span class="t">CTO</span>
+          E-mail: piotr.kaminski@example.com<br>
+          Telefon: +48 602 444 555
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Media społecznościowe</h2>
+      <div class="card social">
+        <a href="https://linkedin.com/in/adamkastarynda" target="_blank" rel="noopener"><span class="si li">in</span>linkedin/adamkastarynda</a>
+        <a href="https://facebook.com/adam.kastarynda.design" target="_blank" rel="noopener"><span class="si fb">f</span>facebook/adam.kastarynda.design</a>
+        <a href="https://instagram.com/adam.pixels" target="_blank" rel="noopener"><span class="si ig">◎</span>@adam.pixels</a>
+      </div>
+    </section>
+  </main>
+
+</div>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adam Kastarynda – Product Designer</title>
+<meta name="description" content="Portfolio i CV Adama Kastaryndy – product design, UI/UX i identyfikacja wizualna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf8f0;
+    --card:#ebe8e1;
+    --lime:#d4e22a;
+    --ink:#111;
+    --muted:#444;
+    --track:#a3a3a3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Outfit',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    font-size:15px;
+  }
+  a{color:inherit}
+  .page{
+    max-width:1100px;
+    margin:0 auto;
+    padding:48px 32px 64px;
+    display:grid;
+    grid-template-columns:minmax(260px,340px) 1fr;
+    gap:40px;
+  }
+  h2{font-size:22px;font-weight:600;margin-bottom:16px}
+  .card{background:var(--card);border-radius:10px;padding:20px}
+  section{margin-bottom:36px}
+
+  /* ---------- LEWA KOLUMNA ---------- */
+  .photo{
+    position:relative;
+    width:200px;height:200px;
+    margin-bottom:20px;
+  }
+  .photo::before,.photo::after{
+    content:"";position:absolute;background:var(--lime);border-radius:22px;
+  }
+  .photo::before{inset:0 40px 40px 0;}
+  .photo::after{inset:40px 0 0 40px;}
+  .photo img{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:center 30%;
+    border-radius:18px;z-index:2;
+    filter:grayscale(1);
+  }
+  .role{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+  .role .arrow{
+    width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;
+    display:grid;place-items:center;font-size:12px;
+  }
+  .role .pill{
+    background:var(--lime);font-weight:600;font-size:12px;
+    padding:4px 36px 4px 18px;border-radius:999px;
+  }
+  .hello{font-size:44px;line-height:1.05;font-weight:700;margin-bottom:36px}
+
+  .timeline{display:flex;flex-direction:column;gap:18px}
+  .timeline .item{padding-left:14px;border-left:2px solid var(--lime)}
+  .badge{
+    display:inline-block;background:var(--lime);font-size:11px;font-weight:500;
+    padding:2px 12px;border-radius:999px;margin-bottom:6px;
+  }
+  .item h3{font-size:16px;font-weight:600;line-height:1.25}
+  .item p{font-size:12.5px;color:var(--muted)}
+
+  .bars{display:flex;flex-direction:column;gap:14px}
+  .bar-row{display:flex;align-items:center;gap:12px}
+  .bar-row .ico{
+    width:26px;height:26px;border-radius:6px;flex:none;
+    display:grid;place-items:center;font-size:11px;font-weight:700;
+    border:1px solid currentColor;
+  }
+  .bar-row .name{width:100px;font-size:13px;flex:none}
+  .bar{flex:1;height:10px;background:var(--track);border-radius:999px;overflow:hidden}
+  .bar span{display:block;height:100%;background:var(--lime);border-radius:999px}
+
+  .ps{color:#31a8ff;background:#001e36}
+  .ai{color:#ff9a00;background:#330000}
+  .xd{color:#ff61f6;background:#470137}
+  .pr{color:#9999ff;background:#00005b}
+  .ae{color:#9999ff;background:#00005b}
+  .xi{border:none!important;font-size:17px;background:transparent}
+
+  /* ---------- PRAWA KOLUMNA ---------- */
+  .top{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:36px}
+  .top h2{font-size:20px;margin-bottom:12px}
+  .portfolio b{font-weight:600}
+  .portfolio small{display:block;font-size:12px}
+  .portfolio a.link{color:#1a56db;font-size:12px;word-break:break-all}
+  .contact ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .contact li{display:flex;gap:12px;align-items:center;font-size:12.5px}
+  .contact .dot{
+    width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--lime);
+    display:grid;place-items:center;font-size:11px;flex:none;
+  }
+
+  .profile p{font-size:13px;color:var(--muted)}
+
+  .job{margin-bottom:16px}
+  .job-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .job h3{font-size:17px;font-weight:600}
+  .job h3 em{font-style:normal;font-weight:400;color:#666}
+  .job .co{font-size:13px;margin-bottom:8px}
+  .job .date{
+    background:var(--lime);font-size:11.5px;padding:3px 14px;border-radius:999px;
+    white-space:nowrap;
+  }
+  .job p.desc{font-size:12.5px;color:var(--muted)}
+
+  .hobbies{display:flex;justify-content:space-around;flex-wrap:wrap;gap:16px;text-align:center;font-size:12.5px}
+  .hobbies .circle{
+    width:50px;height:50px;border-radius:50%;background:var(--lime);
+    display:grid;place-items:center;margin:0 auto 6px;font-size:22px;
+  }
+
+  .refs{display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap}
+  .ref{font-size:11px;padding:0 10px}
+  .ref + .ref{border-left:2px solid var(--ink);padding-left:30px}
+  .ref b{display:block;font-size:14px;font-weight:600}
+  .ref span.t{display:block;font-size:13px;margin-bottom:2px}
+
+  .social{display:flex;flex-direction:column;gap:20px}
+  .social a{display:flex;align-items:center;gap:14px;text-decoration:none;font-size:13px}
+  .social a:hover{text-decoration:underline}
+  .social .si{
+    width:20px;height:20px;border-radius:4px;display:grid;place-items:center;
+    color:#fff;font-size:12px;font-weight:700;
+  }
+  .li{background:#0a66c2}
+  .fb{background:#1877f2;border-radius:50%!important}
+  .ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}
+
+  @media(max-width:860px){
+    .page{grid-template-columns:1fr;padding:28px 18px 48px}
+    .top{grid-template-columns:1fr}
+    .hello{font-size:38px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{padding:16px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= LEWA KOLUMNA ================= -->
+  <aside>
+    <div class="photo">
+      <img src="photo.jpg" alt="Adam Kastarynda" onerror="this.style.display='none'">
+    </div>
+
+    <div class="role">
+      <span class="arrow">›</span>
+      <span class="pill">Product Designer</span>
+    </div>
+    <h1 class="hello">Cześć,<br>jestem<br>Adam</h1>
+
+    <section>
+      <h2>Wykształcenie</h2>
+      <div class="card timeline">
+        <div class="item">
+          <span class="badge">2016 - 2020</span>
+          <h3>Inżynier – Grafika i Multimedia</h3>
+          <p>Politechnika Nadwiślańska / Kraków</p>
+        </div>
+        <div class="item">
+          <span class="badge">2021</span>
+          <h3>Interaction Design – kurs specjalistyczny</h3>
+          <p>Design Academy Online</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Umiejętności</h2>
+      <div class="card bars">
+        <div class="bar-row"><span class="ico ps">Ps</span><span class="name">Photoshop</span><div class="bar"><span style="width:92%"></span></div></div>
+        <div class="bar-row"><span class="ico ai">Ai</span><span class="name">Illustrator</span><div class="bar"><span style="width:80%"></span></div></div>
+        <div class="bar-row"><span class="ico xi">🎨</span><span class="name">Figma</span><div class="bar"><span style="width:88%"></span></div></div>
+        <div class="bar-row"><span class="ico xd">Xd</span><span class="name">Adobe XD</span><div class="bar"><span style="width:85%"></span></div></div>
+        <div class="bar-row"><span class="ico pr">Pr</span><span class="name">Premiere Pro</span><div class="bar"><span style="width:68%"></span></div></div>
+        <div class="bar-row"><span class="ico ae">Ae</span><span class="name">After Effects</span><div class="bar"><span style="width:48%"></span></div></div>
+        <div class="bar-row"><span class="ico xi">🟠</span><span class="name">Blender</span><div class="bar"><span style="width:72%"></span></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Specjalizacje</h2>
+      <div class="card bars">
+        <div class="bar-row"><span class="ico xi">📱</span><span class="name">UI/UX aplikacji</span><div class="bar"><span style="width:92%"></span></div></div>
+        <div class="bar-row"><span class="ico xi">🎮</span><span class="name">UI/UX gier</span><div class="bar"><span style="width:92%"></span></div></div>
+        <div class="bar-row"><span class="ico xi">🖥️</span><span class="name">Projekty WWW</span><div class="bar"><span style="width:82%"></span></div></div>
+        <div class="bar-row"><span class="ico xi">🎞️</span><span class="name">Postprodukcja</span><div class="bar"><span style="width:72%"></span></div></div>
+        <div class="bar-row"><span class="ico xi">✒️</span><span class="name">Grafika wektorowa</span><div class="bar"><span style="width:60%"></span></div></div>
+        <div class="bar-row"><span class="ico xi">📦</span><span class="name">Projekt produktu</span><div class="bar"><span style="width:56%"></span></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Certyfikaty</h2>
+      <div class="card timeline">
+        <div class="item">
+          <span class="badge">2020</span>
+          <h3>Google UX Design Certificate</h3>
+          <p>Coursera / Online</p>
+        </div>
+        <div class="item">
+          <span class="badge">2022</span>
+          <h3>Design Systems w praktyce</h3>
+          <p>UX Polska / Warszawa</p>
+        </div>
+      </div>
+    </section>
+  </aside>
+
+  <!-- ================= PRAWA KOLUMNA ================= -->
+  <main>
+    <div class="top">
+      <div class="portfolio">
+        <h2>Portfolio</h2>
+        <b>Behance.com</b>
+        <small>Adam Kastarynda</small>
+        <a class="link" href="https://www.behance.net/adamkastarynda" target="_blank" rel="noopener">https://www.behance.net/adamkastarynda</a>
+      </div>
+      <div class="contact">
+        <h2>Kontakt</h2>
+        <ul>
+          <li><span class="dot">✆</span><a href="tel:+48512345678">+48 512 345 678</a></li>
+          <li><span class="dot">✉</span><a href="mailto:adam.kastarynda@example.com">adam.kastarynda@example.com</a></li>
+          <li><span class="dot">⌖</span>Kraków, Polska</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="profile">
+      <h2>O mnie</h2>
+      <div class="card">
+        <p>Projektuję cyfrowe produkty, z których ludzie naprawdę chcą korzystać. Przez pięć lat łączyłem badania użytkowników, prototypowanie i czyste wizualnie interfejsy – od aplikacji mobilnych po rozbudowane platformy webowe. Lubię proste rozwiązania, spójne design systemy i współpracę z programistami od pierwszego szkicu aż po wdrożenie.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Doświadczenie zawodowe</h2>
+
+      <article class="card job">
+        <div class="job-head">
+          <h3>Junior UI Designer</h3>
+          <span class="date">Cze 2020 – Lis 2021</span>
+        </div>
+        <p class="co">Pixelforge Studio</p>
+        <p class="desc">Zaczynałem w małym studiu tworzącym gry mobilne i aplikacje rozrywkowe. Projektowałem menu, ikony i animowane elementy interfejsu, a także przygotowywałem materiały promocyjne do sklepów z aplikacjami. Moje ekrany sklepowe zwiększyły współczynnik instalacji o 14%.</p>
+      </article>
+
+      <article class="card job">
+        <div class="job-head">
+          <h3>UX/UI Designer</h3>
+          <span class="date">Gru 2021 – Sie 2023</span>
+        </div>
+        <p class="co">Nordlight Software</p>
+        <p class="desc">W zespole produktowym fintechowego software house'u odpowiadałem za redesign aplikacji do zarządzania budżetem domowym. Prowadziłem wywiady z użytkownikami, testy prototypów w Figmie i warsztaty z klientem. Nowy proces rejestracji skrócił czas zakładania konta z sześciu minut do dwóch.</p>
+      </article>
+
+      <article class="card job">
+        <div class="job-head">
+          <h3>Senior Product Designer <em>(hybrydowo)</em></h3>
+          <span class="date">Wrz 2023 – obecnie</span>
+        </div>
+        <p class="co">Brandwave Agency</p>
+        <p class="desc">Jako lider projektowy w agencji brandingowej buduję design systemy i prowadzę zespół trzech projektantów. Odpowiadam za strategię wizualną klientów z branży e-commerce i edukacji, dbam o dostępność (WCAG) oraz mentoruję młodszych kolegów. Wdrożony przeze mnie system komponentów przyspieszył pracę zespołu o około 30%.</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Hobby i zainteresowania</h2>
+      <div class="card hobbies">
+        <div><div class="circle">🚴</div>Kolarstwo</div>
+        <div><div class="circle">📷</div>Fotografia</div>
+        <div><div class="circle">🎧</div>Muzyka elektroniczna</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Referencje</h2>
+      <div class="card refs">
+        <div class="ref">
+          <b>Marta Lewandowska</b>
+          <span class="t">Head of Design</span>
+          E-mail: marta.lewandowska@example.com<br>
+          Telefon: +48 601 222 333
+        </div>
+        <div class="ref">
+          <b>Piotr Kamiński</b>
+          <span class="t">CTO</span>
+          E-mail: piotr.kaminski@example.com<br>
+          Telefon: +48 602 444 555
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Media społecznościowe</h2>
+      <div class="card social">
+        <a href="https://linkedin.com/in/adamkastarynda" target="_blank" rel="noopener"><span class="si li">in</span>linkedin/adamkastarynda</a>
+        <a href="https://facebook.com/adam.kastarynda.design" target="_blank" rel="noopener"><span class="si fb">f</span>facebook/adam.kastarynda.design</a>
+        <a href="https://instagram.com/adam.pixels" target="_blank" rel="noopener"><span class="si ig">◎</span>@adam.pixels</a>
+      </div>
+    </section>
+  </main>
+
+</div>
+</body>
+</html>
